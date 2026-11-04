@@ -545,6 +545,15 @@ const muffinProducts = PRODUCTS.filter((p) => p.category === "muffins");
       formEl.style.display = "none";
       successEl.style.display = "flex";
 
+      const surveyInvitation = document.querySelector(".success-survey");
+
+      if (
+        surveyInvitation &&
+        localStorage.getItem("delivery-survey-completed") === "true"
+      ) {
+        surveyInvitation.style.display = "none";
+      }
+
       if (siteNotice) {
         siteNotice.style.display = "none";
       }
