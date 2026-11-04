@@ -94,7 +94,7 @@ const isFr = lang === "fr";
 
     <input type="hidden" name="form_started_at" id="form-started-at" />
 
-    <button type="submit">
+    <button type="submit" id="survey-submit">
       {isFr ? "Envoyer" : "Submit"}
     </button>
 
@@ -103,16 +103,54 @@ const isFr = lang === "fr";
 </section>
 
 <script define:vars={{ lang }}>
+
+
   const form = document.getElementById("delivery-survey");
   const message = document.getElementById("survey-message");
   const startedAt = document.getElementById("form-started-at");
+  const submitButton = document.getElementById("survey-submit");
+
+  const completedKey = "delivery-survey-completed";
+
+  let isSubmitting = false;
+
+function showCompletedState() {
+  if (!form || !message || !submitButton) return;
+
+  message.classList.remove("error");
+
+  message.textContent =
+    lang === "fr"
+      ? "Merci d'avoir répondu à notre sondage."
+      : "Thank you for completing our survey.";
+
+  // Hide all form elements except the confirmation message.
+  Array.from(form.children).forEach((element) => {
+    if (element !== message) {
+      element.style.display = "none";
+    }
+  });
+}
 
   if (startedAt) {
     startedAt.value = Date.now().toString();
   }
 
+  // Check whether this browser already completed the survey.
+  if (localStorage.getItem(completedKey) === "true") {
+    showCompletedState();
+  }
+
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();
+
+    // Prevent duplicate submissions.
+    if (isSubmitting || localStorage.getItem(completedKey) === "true") {
+      return;
+    }
+
+    isSubmitting = true;
+    submitButton.disabled = true;
 
     const formData = new FormData(form);
 
@@ -158,15 +196,10 @@ const isFr = lang === "fr";
         throw new Error(result.error || "Submission failed");
       }
 
-      message.classList.remove("error");
+      // Mark survey completed only after server success.
+      localStorage.setItem(completedKey, "true");
 
-      message.textContent =
-        lang === "fr"
-          ? "Merci d'avoir répondu à notre sondage."
-          : "Thank you for completing our survey.";
-
-      form.reset();
-
+      // Keep the existing banner dismissal behavior.
       localStorage.setItem("delivery-survey-notice-dismissed", "true");
 
       const siteNotice = document.getElementById("site-notice");
@@ -174,6 +207,10 @@ const isFr = lang === "fr";
       if (siteNotice) {
         siteNotice.style.display = "none";
       }
+
+      form.reset();
+
+      showCompletedState();
 
       if (startedAt) {
         startedAt.value = Date.now().toString();
@@ -187,6 +224,12 @@ const isFr = lang === "fr";
         lang === "fr"
           ? "Une erreur est survenue. Veuillez réessayer."
           : "Something went wrong. Please try again.";
+    } finally {
+      isSubmitting = false;
+
+      if (localStorage.getItem(completedKey) !== "true") {
+        submitButton.disabled = false;
+      }
     }
   });
 </script>

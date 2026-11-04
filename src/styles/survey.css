@@ -33,6 +33,11 @@
   border: none;
 }
 
+#delivery-survey button[type="submit"]:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 #delivery-survey legend {
   margin-bottom: 0.9rem;
 
