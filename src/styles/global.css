@@ -573,7 +573,7 @@ a:focus-visible,
     z-index: 1002; /* higher than header (1000) */
     /* opacity: 0; */
     transform: translateX(100%);
-    transition: transform 350ms ease;
+    transition: transform 400ms ease;
     overflow-y: auto;
   }
 
