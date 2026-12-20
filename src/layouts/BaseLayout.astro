@@ -154,7 +154,7 @@ const ORIGIN = "https://capucine-et-tournesol.com";
   <body class={pageClass}>
     <Header lang={lang} />
     <div class="site-notice" id="site-notice">
-      <span>
+      <!-- <span>
         {
           lang === "fr"
             ? "La livraison à domicile vous intéresse? "
@@ -168,7 +168,17 @@ const ORIGIN = "https://capucine-et-tournesol.com";
               : "Take our short survey →"
           }
         </a>
-      </span>
+      </span> -->
+      <span>
+  <strong>
+    {lang === "fr" ? "Horaire des fêtes : " : "Holiday hours: "}
+  </strong>
+  {
+    lang === "fr"
+      ? "Ouvert le 24 décembre jusqu’à 14 h. Fermé du 25 décembre au 5 janvier inclusivement. De retour le 6 janvier. Joyeuses fêtes !"
+      : "Open December 24 until 2 p.m. Closed December 25 through January 5. Reopening January 6. Happy holidays!"
+  }
+</span>
 
       <button
         type="button"
@@ -192,8 +202,8 @@ const ORIGIN = "https://capucine-et-tournesol.com";
       closeButton?.addEventListener("click", () => {
         if (notice) {
           notice.style.display = "none";
-          localStorage.setItem("delivery-survey-notice-dismissed", "true");
-        }
+          // localStorage.setItem("delivery-survey-notice-dismissed", "true");
+               }
       });
     </script>
   </body>
